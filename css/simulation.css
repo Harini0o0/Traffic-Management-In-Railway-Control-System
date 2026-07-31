@@ -1,0 +1,233 @@
+/* Digital Twin Simulation Studio CSS */
+
+.sim-container {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  min-height: calc(100vh - 120px);
+}
+
+.sim-stage-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.sim-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: rgba(10, 14, 20, 0.7);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+}
+
+.sim-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sim-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border-lit);
+  background: var(--panel-alt);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sim-btn:hover {
+  background: #1C273A;
+  border-color: var(--info);
+  color: #FFF;
+}
+
+.sim-btn.active {
+  background: var(--info-dim);
+  border-color: var(--info);
+  color: var(--info);
+}
+
+.sim-btn.danger-btn {
+  border-color: rgba(255, 77, 94, 0.4);
+  color: var(--danger);
+}
+
+.sim-btn.danger-btn:hover {
+  background: var(--danger-dim);
+  border-color: var(--danger);
+}
+
+.sim-speed-select {
+  background: var(--panel-alt);
+  border: 1px solid var(--border-lit);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  outline: none;
+}
+
+.sim-canvas-wrap {
+  flex: 1;
+  position: relative;
+  background: radial-gradient(circle at 50% 50%, #0F1622 0%, #070A0F 100%);
+  min-height: 480px;
+}
+
+#sim-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.canvas-overlay-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: rgba(5, 7, 11, 0.85);
+  border: 1px solid var(--border-lit);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.canvas-overlay-tag span {
+  color: var(--clear);
+  font-weight: 700;
+}
+
+.sim-sidebar-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sim-widget {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.sim-widget-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sim-widget-title svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--info);
+}
+
+.incident-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group label {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--muted);
+}
+
+.form-control {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  outline: none;
+}
+
+.form-control:focus {
+  border-color: var(--info);
+}
+
+.telemetry-log {
+  height: 220px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.log-entry {
+  line-height: 1.4;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  padding-bottom: 4px;
+}
+
+.log-entry .time {
+  color: var(--muted);
+  margin-right: 6px;
+}
+
+.log-entry.info { color: var(--info); }
+.log-entry.warn { color: var(--caution); }
+.log-entry.danger { color: var(--danger); }
+.log-entry.success { color: var(--clear); }
+
+.conflict-card {
+  background: var(--danger-dim);
+  border: 1px solid rgba(255, 77, 94, 0.3);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  margin-top: 8px;
+}
+
+.conflict-card h4 {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--danger);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.conflict-card p {
+  font-size: 11.5px;
+  color: var(--text);
+  line-height: 1.3;
+}

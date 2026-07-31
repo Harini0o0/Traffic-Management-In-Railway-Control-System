@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RailSense — Network Overview</title>
+<link rel="icon" href="../assests/icons/train.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body data-page="dashboard">
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><img src="../assests/icons/train.svg" alt="RailSense train logo"><span>RailSense</span></div>
+    <nav class="sidebar-nav">
+      <span class="eyebrow">Operations</span>
+      <a href="dashboard.html" class="nav-link active">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+        Dashboard
+      </a>
+      <a href="digital_twin.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        Digital Twin
+      </a>
+      <a href="cctv.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        CCTV Vision Safety
+      </a>
+      <a href="prediction.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        AI Predictor & XAI
+      </a>
+      <a href="root_cause.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Root Cause & Reports
+      </a>
+      <a href="trains.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        Live Tracking
+      </a>
+      <a href="alerts.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Alerts
+      </a>
+      <a href="stations.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4 8 4v14"/><path d="M9 9h6M9 13h6M9 17h6"/></svg>
+        Stations
+      </a>
+    </nav>
+    <div class="sidebar-status"><span class="lamp"></span><span>NETWORK LINK: STABLE</span></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1>Network Overview</h1>
+        <p>Live status across monitored corridors</p>
+      </div>
+      <div class="topbar-actions">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" placeholder="Search train no. / route">
+        </div>
+        <button class="icon-btn"><span class="dot"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        </button>
+        <button id="logout-btn" class="btn-outline">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sign out
+        </button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="stat-grid">
+        <div class="stat-tile">
+          <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+          <div><div class="eyebrow">On-time rate</div><div class="value tone-clear" id="stat-ontime">—<span class="unit">%</span></div></div>
+        </div>
+        <div class="stat-tile">
+          <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+          <div><div class="eyebrow">Avg delay</div><div class="value tone-caution" id="stat-avgdelay">—<span class="unit">min</span></div></div>
+        </div>
+        <div class="stat-tile">
+          <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+          <div><div class="eyebrow">Disruptions today</div><div class="value tone-danger" id="stat-disruptions">—</div></div>
+        </div>
+        <div class="stat-tile">
+          <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div><div class="eyebrow">Trains monitored</div><div class="value" id="stat-monitored">—<span class="unit">active</span></div></div>
+        </div>
+      </div>
+
+      <div class="panel scanlines">
+        <div class="panel-head">
+          <h3>Corridor: Western — Delhi Trunk</h3>
+          <div class="corridor-legend">
+            <span class="swatch"><i style="background:#00D9A3"></i>Clear</span>
+            <span class="swatch"><i style="background:#FFB020"></i>Delayed</span>
+            <span class="swatch"><i style="background:#FF4D5E"></i>Critical</span>
+          </div>
+        </div>
+        <svg id="corridor-svg"></svg>
+      </div>
+
+      <div class="grid-2">
+        <div class="stack">
+          <div class="section-title-row">
+            <h2>Trains requiring attention</h2>
+            <a href="trains.html">View all
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+          <div id="attention-list" class="stack"></div>
+        </div>
+
+        <div class="stack">
+          <div class="section-title-row"><h2>Active alerts</h2></div>
+          <div id="alerts-panel" class="stack"></div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="panel">
+          <div class="panel-head"><div><h3>Average delay (min)</h3><p>Daily mean across all monitored trains</p></div></div>
+          <div class="chart-box"><canvas id="delay-trend-chart"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h3>Disruption causes</h3><p>Share of total incidents</p></div></div>
+          <div class="chart-box short"><canvas id="cause-chart"></canvas></div>
+          <div id="cause-chart-legend" class="legend-grid"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div><h3>On-time performance</h3><p>Percentage of trains arriving within schedule tolerance</p></div></div>
+        <div class="chart-box"><canvas id="ontime-chart"></canvas></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="../js/auth.js"></script>
+<script src="../js/script.js"></script>
+<script src="../js/charts.js"></script>
+<script>requireAuth();</script>
+</body>
+</html>

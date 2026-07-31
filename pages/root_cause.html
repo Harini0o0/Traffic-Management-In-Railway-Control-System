@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RailSense — Automated Root Cause Analysis & Reports</title>
+<link rel="icon" href="../assests/icons/train.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body data-page="root_cause">
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <img src="../assests/icons/train.svg" alt="RailSense train logo">
+      <span>RailSense</span>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="eyebrow">Operations</span>
+      <a href="dashboard.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+        Dashboard
+      </a>
+      <a href="digital_twin.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        Digital Twin
+      </a>
+      <a href="cctv.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        CCTV Vision Safety
+      </a>
+      <a href="prediction.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        AI Predictor & XAI
+      </a>
+      <a href="root_cause.html" class="nav-link active">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Root Cause & Reports
+      </a>
+      <a href="trains.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        Live Tracking
+      </a>
+      <a href="alerts.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Alerts
+      </a>
+      <a href="stations.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4 8 4v14"/><path d="M9 9h6M9 13h6M9 17h6"/></svg>
+        Stations
+      </a>
+    </nav>
+    <div class="sidebar-status"><span class="lamp"></span><span>AI DIAGNOSTICS: ACTIVE</span></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1>Automated Root Cause Analysis & Report Engine</h1>
+        <p>AI log telemetry analysis, disruption diagnostics, and printable PDF report exporter</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="logout-btn" class="btn-outline">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sign out
+        </button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="grid-2">
+        <!-- Diagnosis Controls Panel -->
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Select Disruption Event for Diagnosis</h3>
+          </div>
+          <div class="stack" style="gap:14px;">
+            <div class="form-group">
+              <label>Target Monitored Train Incident</label>
+              <select id="rc-train-select" class="form-control" style="background:var(--bg);">
+                <option value="12841" selected>Train #12841 — Coromandel Express (+48 min delay)</option>
+                <option value="12622">Train #12622 — Tamil Nadu Express (+12 min delay)</option>
+                <option value="12002">Train #12002 — Bhopal Shatabdi (+4 min delay)</option>
+              </select>
+            </div>
+            <button id="btn-run-diagnosis" class="sim-btn" style="background:var(--info); color:#FFF; border:none; padding:10px; justify-content:center;">
+              Run AI Diagnostic Analysis
+            </button>
+          </div>
+        </div>
+
+        <!-- Export Action Card -->
+        <div class="panel" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div class="panel-head">
+            <h3>Export Formal PDF Incident Report</h3>
+            <p>Generate certified report for operational investigation</p>
+          </div>
+          <button id="btn-export-pdf" class="sim-btn" style="background:var(--clear-dim); border-color:var(--clear); color:var(--clear); padding:12px; font-weight:700; justify-content:center;">
+            📄 EXPORT INCIDENT PDF REPORT
+          </button>
+        </div>
+      </div>
+
+      <!-- Diagnostic Results Breakdown -->
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Primary Diagnostic Results</h3>
+            <p>AI confidence score & root cause taxonomy</p>
+          </div>
+          <div style="font-family:var(--font-mono); font-size:13px; color:var(--clear);">
+            Diagnostic Confidence: <strong id="rc-confidence">97.2%</strong>
+          </div>
+        </div>
+
+        <div class="stack" style="gap:16px;">
+          <div style="background:var(--danger-dim); border:1px solid rgba(255,77,94,0.4); border-radius:var(--radius-sm); padding:16px;">
+            <div class="eyebrow" style="color:var(--danger); margin-bottom:4px;">Primary Identified Cause</div>
+            <div id="rc-primary-cause" style="font-family:var(--font-mono); font-size:16px; font-weight:700; color:var(--text);">
+              Track Fracture Detected by Vision CV + Downstream Signal Malfunction
+            </div>
+            <div style="font-family:var(--font-mono); font-size:12px; color:var(--muted); margin-top:6px;">
+              Category: <strong id="rc-category" style="color:var(--text);">Infrastructure Maintenance Failure</strong>
+            </div>
+          </div>
+
+          <div>
+            <div class="eyebrow" style="margin-bottom:8px;">Incident Timeline Chronology</div>
+            <div id="rc-timeline" class="stack"></div>
+          </div>
+
+          <div style="background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm); padding:14px;">
+            <div class="eyebrow" style="color:var(--info); margin-bottom:4px;">Suggested Corrective Action</div>
+            <div id="rc-action" style="font-family:var(--font-mono); font-size:13px; color:var(--text);">
+              Deploy rapid track repair team to KM 124/8. Issue temporary 30 km/h caution order.
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="../js/auth.js"></script>
+<script src="../js/script.js"></script>
+<script src="../js/root_cause.js"></script>
+<script>requireAuth();</script>
+</body>
+</html>

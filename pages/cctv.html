@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RailSense — CCTV Vision Track Fault & Obstacle Detection</title>
+<link rel="icon" href="../assests/icons/train.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+<link rel="stylesheet" href="../css/cctv.css">
+</head>
+<body data-page="cctv">
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <img src="../assests/icons/train.svg" alt="RailSense train logo">
+      <span>RailSense</span>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="eyebrow">Operations</span>
+      <a href="dashboard.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+        Dashboard
+      </a>
+      <a href="digital_twin.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        Digital Twin
+      </a>
+      <a href="cctv.html" class="nav-link active">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        CCTV Vision Safety
+      </a>
+      <a href="prediction.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        AI Predictor & XAI
+      </a>
+      <a href="root_cause.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Root Cause & Reports
+      </a>
+      <a href="trains.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        Live Tracking
+      </a>
+      <a href="alerts.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Alerts
+      </a>
+      <a href="stations.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4 8 4v14"/><path d="M9 9h6M9 13h6M9 17h6"/></svg>
+        Stations
+      </a>
+    </nav>
+    <div class="sidebar-status"><span class="lamp"></span><span>VISION CV: ONLINE</span></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1>CCTV-Based Track Fault & Obstacle Detection</h1>
+        <p>YOLOv8 + OpenCV real-time visual anomaly detector for track fractures & obstacles</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="logout-btn" class="btn-outline">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sign out
+        </button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="cctv-container">
+        <!-- Main Camera Stage -->
+        <div class="cctv-stage-panel">
+          <div class="cctv-header-bar">
+            <div style="font-family:var(--font-mono); font-size:13px; font-weight:600; color:var(--text);">
+              FEED OVERLAY — LIVE YOLOv8x OBJECT & ANOMALY DETECTOR
+            </div>
+            <div class="cctv-rec-badge">
+              <span class="cctv-rec-dot"></span>
+              REC — LIVE CV STREAM
+            </div>
+          </div>
+
+          <div class="cctv-viewport-wrap">
+            <canvas id="cctv-canvas"></canvas>
+          </div>
+
+          <!-- Camera Grid Selector -->
+          <div class="camera-grid-selector">
+            <button class="cam-thumb-btn" data-cam="CAM-01">
+              <strong>CAM-01</strong>
+              <span>Arakkonam Switch</span>
+            </button>
+            <button class="cam-thumb-btn active" data-cam="CAM-02">
+              <strong>CAM-02</strong>
+              <span style="color:var(--danger);">Loco Front (ANOMALY)</span>
+            </button>
+            <button class="cam-thumb-btn" data-cam="CAM-03">
+              <strong>CAM-03</strong>
+              <span>Junction Yard Switch</span>
+            </button>
+            <button class="cam-thumb-btn" data-cam="CAM-04">
+              <strong>CAM-04</strong>
+              <span>Villupuram Outer</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sidebar Anomaly Details & Emergency Controls -->
+        <div class="cctv-sidebar-panel">
+          <!-- Active Detections List -->
+          <div class="panel">
+            <div class="panel-head">
+              <h3>CV Detections & Confidence</h3>
+            </div>
+            <div id="cctv-anomalies-list" class="stack" style="gap:10px;"></div>
+          </div>
+
+          <!-- Emergency Action Tools -->
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Emergency Dispatch Override</h3>
+            </div>
+            <div class="stack" style="gap:10px;">
+              <button id="btn-emergency-brake" class="cctv-action-btn emergency">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                TRIGGER EMERGENCY BRAKING
+              </button>
+              <button id="btn-siren-horn" class="cctv-action-btn siren">
+                🔈 SOUND WARNING SIREN HORN
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="../js/auth.js"></script>
+<script src="../js/script.js"></script>
+<script src="../js/cctv.js"></script>
+<script>requireAuth();</script>
+</body>
+</html>

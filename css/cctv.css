@@ -1,0 +1,162 @@
+/* Computer Vision CCTV Track Fault & Obstacle Detection CSS */
+
+.cctv-container {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  min-height: calc(100vh - 120px);
+}
+
+.cctv-stage-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.cctv-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: rgba(10, 14, 20, 0.8);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+}
+
+.cctv-rec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--danger);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  background: var(--danger-dim);
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 77, 94, 0.4);
+}
+
+.cctv-rec-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--danger);
+  animation: pulseLamp 1s ease-in-out infinite;
+}
+
+.cctv-viewport-wrap {
+  flex: 1;
+  position: relative;
+  background: #040609;
+  min-height: 480px;
+  overflow: hidden;
+}
+
+#cctv-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.camera-grid-selector {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 10px;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+.cam-thumb-btn {
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.cam-thumb-btn:hover {
+  border-color: var(--info);
+  color: var(--text);
+}
+
+.cam-thumb-btn.active {
+  border-color: var(--clear);
+  background: var(--clear-dim);
+  color: var(--clear);
+}
+
+.cctv-sidebar-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cctv-anomaly-card {
+  background: var(--danger-dim);
+  border: 1px solid rgba(255, 77, 94, 0.4);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cctv-anomaly-title {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--danger);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cctv-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid;
+  transition: all 0.15s ease;
+}
+
+.cctv-action-btn.emergency {
+  background: var(--danger);
+  color: #FFF;
+  border-color: var(--danger);
+}
+
+.cctv-action-btn.emergency:hover {
+  background: #E03E4F;
+}
+
+.cctv-action-btn.siren {
+  background: var(--caution-dim);
+  color: var(--caution);
+  border-color: rgba(255, 176, 32, 0.4);
+}
+
+.cctv-action-btn.siren:hover {
+  background: #4E3B10;
+}

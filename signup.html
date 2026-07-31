@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RailSense — Create Account</title>
+<link rel="icon" href="assests/icons/train.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+<div class="login-page">
+  <div class="login-glow"></div>
+  <div class="login-scanlines scanlines"></div>
+
+  <div class="login-box">
+    <div class="login-brand">
+      <div class="login-brand-row">
+        <img src="assests/icons/train.svg" alt="RailSense train logo">
+        <span>RailSense</span>
+      </div>
+      <p class="eyebrow">Create your operator account</p>
+    </div>
+
+    <form id="signup-form" class="login-form">
+      <div class="field">
+        <label for="signup-name">Full name</label>
+        <div class="field-input">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <input id="signup-name" type="text" placeholder="e.g. Harini M" autofocus autocomplete="name">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="signup-email">Email</label>
+        <div class="field-input">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+          <input id="signup-email" type="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="signup-password">Password</label>
+        <div class="field-input">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input id="signup-password" type="password" placeholder="••••••••" autocomplete="new-password">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="signup-confirm">Confirm password</label>
+        <div class="field-input">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input id="signup-confirm" type="password" placeholder="••••••••" autocomplete="new-password">
+        </div>
+      </div>
+
+      <p id="signup-error" class="login-error"></p>
+
+      <button id="signup-submit" type="submit" class="login-submit">
+        <span class="spinner"></span>
+        <span class="label">Create account</span>
+      </button>
+    </form>
+
+    <p class="login-switch">Already have an account? <a href="login.html">Sign in</a></p>
+    <p class="login-footer">AUTHORIZED PERSONNEL ONLY · SESSION IS LOGGED</p>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+</body>
+</html>
